@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: header}"></header>
+<main class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div><h1 class="text-success">Listado de suculentas</h1><p class="text-muted">Total de registros: <span th:text="${totalSuculentas}">0</span></p></div>
+        <a th:href="@{/suculenta/nuevo}" class="btn btn-success"><i class="fa-solid fa-plus"></i> Agregar suculenta</a>
+    </div>
+    <div class="alert alert-info" th:if="${suculentas == null or suculentas.empty}">No hay suculentas registradas.</div>
+    <div class="row" th:if="${suculentas != null and !suculentas.empty}">
+        <div class="col-md-4 mb-4" th:each="suculenta : ${suculentas}">
+            <div class="card h-100 shadow-sm">
+                <img th:src="${suculenta.rutaImagen}" class="card-img-top imagen-suculenta" th:alt="${suculenta.nombreComun}">
+                <div class="card-body">
+                    <h5 class="card-title text-success" th:text="${suculenta.nombreComun}">Nombre común</h5>
+                    <p class="card-text">
+                        <strong>Nombre científico:</strong> <span th:text="${suculenta.nombreCientifico}"></span><br>
+                        <strong>Familia:</strong> <span th:text="${suculenta.familia}"></span><br>
+                        <strong>Color:</strong> <span th:text="${suculenta.colorPrincipal}"></span><br>
+                        <strong>Altura:</strong> <span th:text="${suculenta.alturaCm}"></span> cm<br>
+                        <strong>Precio:</strong> ₡<span th:text="${suculenta.precioEstimado}"></span><br>
+                        <strong>Riego:</strong> <span th:text="${suculenta.nivelRiego}"></span>
+                    </p>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-between">
+                    <a th:href="@{/suculenta/modificar/}+${suculenta.idSuculenta}" class="btn btn-warning btn-sm">Editar</a>
+                    <a th:href="@{/suculenta/eliminar/}+${suculenta.idSuculenta}" class="btn btn-danger btn-sm" onclick="return confirm('¿Desea eliminar esta suculenta?')">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body>
+</html>

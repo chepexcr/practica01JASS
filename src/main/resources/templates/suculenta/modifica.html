@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: header}"></header>
+<main class="container mt-4">
+<div class="card shadow">
+    <div class="card-header bg-success text-white"><h1 class="h4 mb-0" th:text="${suculenta.idSuculenta == null ? 'Nueva suculenta' : 'Editar suculenta'}">Suculenta</h1></div>
+    <div class="card-body">
+        <form th:action="@{/suculenta/guardar}" method="post" th:object="${suculenta}">
+            <input type="hidden" th:field="*{idSuculenta}"/>
+            <div class="row">
+                <div class="col-md-6 mb-3"><label class="form-label">Nombre común</label><input type="text" class="form-control" th:field="*{nombreComun}" required></div>
+                <div class="col-md-6 mb-3"><label class="form-label">Nombre científico</label><input type="text" class="form-control" th:field="*{nombreCientifico}" required></div>
+                <div class="col-md-6 mb-3"><label class="form-label">Familia</label><input type="text" class="form-control" th:field="*{familia}" required></div>
+                <div class="col-md-6 mb-3"><label class="form-label">Color principal</label><input type="text" class="form-control" th:field="*{colorPrincipal}" required></div>
+                <div class="col-md-4 mb-3"><label class="form-label">Altura en cm</label><input type="number" class="form-control" th:field="*{alturaCm}" min="1"></div>
+                <div class="col-md-4 mb-3"><label class="form-label">Precio estimado</label><input type="number" step="0.01" class="form-control" th:field="*{precioEstimado}" min="0"></div>
+                <div class="col-md-4 mb-3"><label class="form-label">Nivel de riego</label><select class="form-select" th:field="*{nivelRiego}" required><option value="">Seleccione</option><option value="Bajo">Bajo</option><option value="Moderado">Moderado</option><option value="Alto">Alto</option></select></div>
+                <div class="col-12 mb-3"><label class="form-label">Ruta o URL de imagen en la nube</label><input type="url" class="form-control" th:field="*{rutaImagen}" required placeholder="https://..."></div>
+            </div>
+            <div class="d-flex justify-content-end gap-2"><a th:href="@{/suculenta/listado}" class="btn btn-secondary">Cancelar</a><button type="submit" class="btn btn-success">Guardar</button></div>
+        </form>
+    </div>
+</div>
+</main>
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body>
+</html>
